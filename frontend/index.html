@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini SIEM — Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="main-wrap">
+      <header class="page-header">
+        <div>
+          <div class="page-kicker">01 / Overview</div>
+          <h1>Is your network safe right now?</h1>
+          <p class="page-subtitle">Load security logs, scan for suspicious patterns, and follow how incidents happen.</p>
+        </div>
+        <div class="header-actions">
+          <a href="/report.html" class="btn">Report &amp; CLI</a>
+          <button id="btn-scan-now" class="btn btn-primary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Scan Logs Now
+          </button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Class-Friendly 4-Step Pipeline -->
+      <section class="card pipeline-card" aria-label="How Mini SIEM Works">
+        <div class="pipeline-head">
+          <strong style="font-size:0.9rem;">How Mini SIEM Works (4-Step Flow)</strong>
+          <span class="hint">Follow these 4 stages left to right</span>
+        </div>
+        <div class="pipeline-grid">
+          <a href="/logs.html" class="pipe-step">
+            <span class="pipe-num"><span class="pipe-dot"></span> STEP 1 · INGEST</span>
+            <strong>Read Event Logs</strong>
+            <span>Parse CSV timestamps, IPs, users &amp; ports.</span>
+          </a>
+          <a href="/rules.html" class="pipe-step">
+            <span class="pipe-num"><span class="pipe-dot"></span> STEP 2 · DETECT</span>
+            <strong>Match 4 Rules</strong>
+            <span>Brute force, takeover, port scan &amp; off-hours.</span>
+          </a>
+          <a href="/threats.html" class="pipe-step">
+            <span class="pipe-num"><span class="pipe-dot"></span> STEP 3 · SCORE</span>
+            <strong>Auto-Block (10+ pts)</strong>
+            <span>Add severity points &amp; save <code>blocklist.txt</code>.</span>
+          </a>
+          <a href="/report.html" class="pipe-step">
+            <span class="pipe-num"><span class="pipe-dot"></span> STEP 4 · REPORT</span>
+            <strong>Export &amp; CLI Trace</strong>
+            <span>Write <code>incident_report.txt</code> via <code>siem.exe</code>.</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Hero: System Pulse + Active Files -->
+      <section class="hero-grid">
+        <div class="card pulse-card">
+          <div class="gauge-wrap" aria-hidden="true">
+            <svg class="gauge-svg" viewBox="0 0 112 112">
+              <circle class="gauge-track" cx="56" cy="56" r="46"></circle>
+              <circle id="pulse-gauge-arc" class="gauge-fill" cx="56" cy="56" r="46" stroke-dasharray="289" stroke-dashoffset="289"></circle>
+            </svg>
+            <div class="gauge-center">
+              <span id="pulse-gauge-num" class="gauge-num">0</span>
+              <span class="gauge-label">Alerts</span>
+            </div>
+          </div>
+
+          <div class="pulse-info">
+            <div id="pulse-tag" class="status-tag">
+              <span id="pulse-dot" class="dot-ok"></span>
+              <span id="pulse-tag-text">Checking logs...</span>
+            </div>
+            <h2 id="pulse-title" class="pulse-title">Loading summary...</h2>
+            <p id="pulse-desc" class="pulse-desc">Connecting to the C++ analyser.</p>
+            <div class="header-actions">
+              <a href="/threats.html" class="btn btn-sm btn-primary">Investigate Threats &rarr;</a>
+              <a href="/rules.html" class="btn btn-sm">Tune Rules</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card source-stack" aria-label="Data Sources">
+          <div class="field-group">
+            <label for="select-events">1. Activity Log (.csv)</label>
+            <div class="inline-select">
+              <select id="select-events"></select>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                Upload
+                <input id="upload-events" type="file" accept=".csv,.txt" hidden />
+              </label>
+            </div>
+            <span id="events-hint" class="hint"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="select-rules">2. Detection Rules (.txt)</label>
+            <div class="inline-select">
+              <select id="select-rules"></select>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                Upload
+                <input id="upload-rules" type="file" accept=".txt" hidden />
+              </label>
+            </div>
+            <span id="rules-hint" class="hint"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Card Storyboard -->
+      <section class="story-grid" aria-label="Quick Summary">
+        <a href="/logs.html" class="card card-interactive story-card">
+          <div>
+            <div class="story-top">
+              <span>EVENTS SCANNED</span>
+              <span class="mono">CSV</span>
+            </div>
+            <div id="story-events" class="story-num">0</div>
+            <div id="story-events-sub" class="story-caption">Log lines checked across 24 hours.</div>
+          </div>
+          <span class="story-cta">Browse Log Explorer &rarr;</span>
+        </a>
+
+        <a href="/threats.html" class="card card-interactive story-card">
+          <div>
+            <div class="story-top">
+              <span>THREATS FLAGGED</span>
+              <span class="mono">ALERTS</span>
+            </div>
+            <div id="story-alerts" class="story-num">0</div>
+            <div id="story-alerts-sub" class="story-caption">Suspicious patterns matched by rules.</div>
+          </div>
+          <span class="story-cta">Review Alerts &amp; Scores &rarr;</span>
+        </a>
+
+        <a href="/threats.html#blocklist" class="card card-interactive story-card">
+          <div>
+            <div class="story-top">
+              <span>AUTO-BLOCKED IPS</span>
+              <span class="mono">SCORE &ge; 10</span>
+            </div>
+            <div id="story-blocked" class="story-num">0</div>
+            <div id="story-blocked-sub" class="story-caption">Saved to blocklist.txt automatically.</div>
+          </div>
+          <span class="story-cta">Open Blocklist &rarr;</span>
+        </a>
+      </section>
+
+      <!-- Interactive Attack Story Walkthrough -->
+      <section class="card replay-card" aria-label="Interactive Attack Replay">
+        <div class="replay-head">
+          <div>
+            <h2 id="replay-title">Attack Story Replay</h2>
+            <p id="replay-sub" class="panel-desc">Step through the top incident one event at a time to see how the SIEM caught it.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btn-replay-prev" class="btn btn-sm" type="button">&larr; Prev</button>
+            <button id="btn-replay-next" class="btn btn-sm" type="button">Next &rarr;</button>
+            <button id="btn-replay-play" class="btn btn-sm btn-primary" type="button">Auto-Play</button>
+          </div>
+        </div>
+
+        <div id="replay-steps" class="replay-steps"></div>
+        <div id="replay-spotlight" class="replay-spotlight"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/page-overview.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini SIEM — Report &amp; CLI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="main-wrap">
+      <header class="page-header">
+        <div>
+          <div class="page-kicker">05 / Report &amp; Engine</div>
+          <h1>Export findings &amp; full CLI trace (1–9)</h1>
+          <p class="page-subtitle">Generate an official <code>incident_report.txt</code> summary or walk through the C++ CLI from option 1 to option 9.</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-copy" class="btn" type="button">Copy Report</button>
+          <a href="/api/report/download" download="incident_report.txt" class="btn">Download .txt</a>
+          <button id="btn-generate" class="btn btn-primary" type="button">Run Full CLI (1–9)</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <section class="two-col">
+        <div class="card">
+          <div class="panel-head">
+            <div>
+              <h2>Incident Report Preview</h2>
+              <p class="panel-desc">Written by <code>siem.exe</code> option 8 into <code>incident_report.txt</code>.</p>
+            </div>
+          </div>
+          <pre id="report-pre" class="terminal-box">Click "Run Full CLI (1–9)" to export and preview incident_report.txt.</pre>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <div>
+              <h2>Complete C++ CLI Walkthrough (Options 1 &rarr; 9)</h2>
+              <p class="panel-desc">Executes <code>siem.exe</code> sequentially from option 1 through option 9.</p>
+            </div>
+          </div>
+
+          <div class="cli-map" aria-label="CLI Execution Order">
+            <span class="cli-step-badge">1. Load events</span>
+            <span class="cli-step-badge">2. Load rules</span>
+            <span class="cli-step-badge">3. Run detection</span>
+            <span class="cli-step-badge">4. Show alerts</span>
+            <span class="cli-step-badge">5. Search events</span>
+            <span class="cli-step-badge">6. Risk &amp; blocklist</span>
+            <span class="cli-step-badge">7. Heatmap</span>
+            <span class="cli-step-badge">8. Export report</span>
+            <span class="cli-step-badge">9. Exit</span>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
+            <label for="cli-search-input" class="hint" style="font-weight:600;">Option 5 Search Query:</label>
+            <input id="cli-search-input" type="text" placeholder="203.0.113.7" style="flex:1; min-width:140px;" />
+            <button id="btn-run-cli" class="btn btn-sm" type="button">Re-Run 1–9</button>
+          </div>
+
+          <pre id="cli-pre" class="terminal-box">(Waiting for C++ engine output...)</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/page-report.js"></script>
+</body>
+</html>

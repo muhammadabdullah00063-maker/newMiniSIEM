@@ -1,0 +1,23 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Mini SIEM",
+            "type": "process",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": ["-std=c++17", "-Wall", "-g", "-static", "main.cpp", "-o", "siem.exe"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"],
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "Run Mini SIEM",
+            "type": "shell",
+            "command": ".\\siem.exe",
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": "Build Mini SIEM",
+            "presentation": { "focus": true, "panel": "dedicated" },
+            "problemMatcher": []
+        }
+    ]
+}

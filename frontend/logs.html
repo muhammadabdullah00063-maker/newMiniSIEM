@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini SIEM — Log Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="main-wrap">
+      <header class="page-header">
+        <div>
+          <div class="page-kicker">03 / Log Explorer</div>
+          <h1>What happened &amp; when?</h1>
+          <p class="page-subtitle">Click any 4-hour cell in the grid to zoom in, search logs, or simulate a new event.</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-toggle-sim" class="btn btn-primary" type="button">+ Simulate Event</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Simulate Event Drawer -->
+      <section id="sim-box" class="sim-box hidden" aria-label="Simulate New Event">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <strong style="font-size:0.9rem;">Test adding a new log event (appends to CSV &amp; re-scans)</strong>
+          <div class="pills">
+            <button class="pill" type="button" data-sim-preset="fail">Failed Login</button>
+            <button class="pill" type="button" data-sim-preset="conn">Port Probe</button>
+            <button class="pill" type="button" data-sim-preset="priv">Admin Escalation</button>
+            <button class="pill" type="button" data-sim-preset="ok">Normal Sign-In</button>
+          </div>
+        </div>
+        <form id="sim-form" class="sim-row">
+          <div class="field-group">
+            <label for="ev-time">Time (HH:MM:SS)</label>
+            <input id="ev-time" type="text" placeholder="23:56:00" pattern="^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$" required />
+          </div>
+          <div class="field-group">
+            <label for="ev-ip">IP Address</label>
+            <input id="ev-ip" type="text" placeholder="203.0.113.55" required />
+          </div>
+          <div class="field-group">
+            <label for="ev-user">User (or -)</label>
+            <input id="ev-user" type="text" value="-" />
+          </div>
+          <div class="field-group">
+            <label for="ev-type">Type</label>
+            <select id="ev-type">
+              <option value="LOGIN_FAIL">LOGIN_FAIL (Failed Login)</option>
+              <option value="LOGIN_OK">LOGIN_OK (Sign-In OK)</option>
+              <option value="CONN">CONN (Port Connect)</option>
+              <option value="PRIV_ESC">PRIV_ESC (Admin Action)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="ev-detail">Port / Detail</label>
+            <input id="ev-detail" type="text" value="22" required />
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Append &amp; Scan</button>
+        </form>
+      </section>
+
+      <!-- 24-Hour Monochrome Activity Grid -->
+      <section class="card section-gap">
+        <div class="panel-head">
+          <div>
+            <h2>24-Hour Activity Grid</h2>
+            <p class="panel-desc">Darker tiles mean more events. Click any tile to filter the log table below.</p>
+          </div>
+          <button id="btn-clear-heat" class="btn btn-sm hidden" type="button">Clear Tile Filter</button>
+        </div>
+        <div id="heatmap-wrap" class="table-wrap"></div>
+      </section>
+
+      <!-- Log Table -->
+      <section class="card">
+        <div class="panel-head">
+          <div>
+            <h2>Event Log</h2>
+            <p id="showing-label" class="panel-desc">0 events</p>
+          </div>
+          <div class="pills" id="type-pills">
+            <button class="pill active" data-type="ALL" type="button">All</button>
+            <button class="pill" data-type="LOGIN_FAIL" type="button">Failed Login</button>
+            <button class="pill" data-type="LOGIN_OK" type="button">Sign-In OK</button>
+            <button class="pill" data-type="CONN" type="button">Port Connect</button>
+            <button class="pill" data-type="PRIV_ESC" type="button">Admin Action</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input id="search-input" type="search" placeholder="Search IP, username, port, or keyword..." style="flex:1; min-width:200px;" />
+          <button id="btn-cpp-search" class="btn btn-sm" type="button" title="Run Option 5 in C++ siem.exe">C++ Exact Search</button>
+          <button id="btn-reset-filters" class="btn btn-sm btn-ghost hidden" type="button">Reset</button>
+        </div>
+
+        <div id="search-banner" class="hint mono hidden" style="margin-bottom:10px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface-2);"></div>
+
+        <div class="table-wrap table-scroll">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time</th>
+                <th>IP Address</th>
+                <th>User</th>
+                <th>What Happened</th>
+                <th>Port / Detail</th>
+              </tr>
+            </thead>
+            <tbody id="events-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/page-logs.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini SIEM — Threats &amp; IPs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="main-wrap">
+      <header class="page-header">
+        <div>
+          <div class="page-kicker">02 / Threats &amp; IPs</div>
+          <h1>Who triggered alerts &amp; who got blocked?</h1>
+          <p class="page-subtitle">Points: <code>LOW +1</code> · <code>MEDIUM +3</code> · <code>HIGH +5</code> · <code>CRITICAL +10</code>. Reaching <strong>10+</strong> adds the IP to <code>blocklist.txt</code>.</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-rescan" class="btn btn-primary" type="button">Re-Scan Logs</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <section class="two-col">
+        <!-- Left: Alerts Feed -->
+        <div class="card">
+          <div class="panel-head">
+            <div>
+              <h2>Security Alerts</h2>
+              <p class="panel-desc">Click any alert to inspect the suspect IP on the right.</p>
+            </div>
+            <div class="pills" id="sev-pills">
+              <button class="pill active" data-sev="ALL" type="button">All</button>
+              <button class="pill" data-sev="CRITICAL" type="button">Critical</button>
+              <button class="pill" data-sev="HIGH" type="button">High</button>
+              <button class="pill" data-sev="MEDIUM" type="button">Medium</button>
+              <button class="pill" data-sev="LOW" type="button">Low</button>
+            </div>
+          </div>
+
+          <div id="alerts-list" class="alert-list"></div>
+        </div>
+
+        <!-- Right: Risk Table + Blocklist + Detective Dossier -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2>Risk Leaderboard</h2>
+                <p class="panel-desc">Click any IP row to open its detective dossier below.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>IP Address</th>
+                    <th>Alerts</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="risk-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="blocklist" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <strong style="font-size:0.88rem;">Blocked IPs (<code>blocklist.txt</code>)</strong>
+                <span id="blocklist-note" class="hint"></span>
+              </div>
+              <div id="blocklist-chips" class="pills"></div>
+            </div>
+          </div>
+
+          <!-- Detective Dossier -->
+          <div class="card" id="dossier-card">
+            <div class="panel-head" style="margin-bottom:8px;">
+              <div>
+                <h2 id="dossier-ip" class="mono">Select an IP</h2>
+                <p id="dossier-sub" class="panel-desc">Click an alert or IP row to see what happened.</p>
+              </div>
+              <span id="dossier-status" class="status-badge monitored hidden"></span>
+            </div>
+            <div id="dossier-body"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/page-threats.js"></script>
+</body>
+</html>

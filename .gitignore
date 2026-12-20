@@ -1,0 +1,13 @@
+*.exe
+*.obj
+__pycache__/
+*.py[cod]
+
+/blocklist.txt
+/events.csv
+/incident_report.txt
+/live_events.csv
+/live_input.tmp
+/uploads/
+
+/frontend/*.bak
